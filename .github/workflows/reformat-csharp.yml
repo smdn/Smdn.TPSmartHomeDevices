@@ -50,7 +50,7 @@ on:
 jobs:
   run-reformat-csharp:
     name: Reformat C# code
-    uses: smdn/workflows-dotnet/.github/workflows/reformat-csharp.yml@3dda0fa7fcad225cc537a5fe21c024b3953137e6 # reformat-csharp/v1.0.6
+    uses: smdn/workflows-dotnet/.github/workflows/reformat-csharp.yml@f754f398a8bbf91965f48c89e0f566dda07be53d # reformat-csharp/v1.1.0
     permissions:
       contents: write
       pull-requests: write

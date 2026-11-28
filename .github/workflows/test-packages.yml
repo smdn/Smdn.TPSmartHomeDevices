@@ -59,7 +59,7 @@ jobs:
 
   run-tests-package-dotnet:
     name: Run tests with released packages
-    uses: smdn/workflows-dotnet/.github/workflows/test.yml@41a6fdd7adfa481246a48c8b7d78cdd7903f07a5 # test/v1.11.3
+    uses: smdn/workflows-dotnet/.github/workflows/test.yml@174b4599704fa08332c66bbd0b73bdc7858ae65f # test/v1.12.0
     permissions:
       contents: read
     needs: await-package-publishing

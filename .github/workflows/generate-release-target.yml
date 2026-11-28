@@ -26,7 +26,7 @@ on:
 jobs:
   run-generate-release-target:
     name: Generate release target ${{ inputs.release_target_tag_name || github.ref_name }}
-    uses: smdn/workflows-dotnet/.github/workflows/generate-release-target.yml@8ee7f58412b63a0995a3fb06b6a0daa809dc2b2e # release-target/v1.18.1
+    uses: smdn/workflows-dotnet/.github/workflows/generate-release-target.yml@5a16cc200e4c96d19996bf6fb47c3739ac6413de # release-target/v1.19.0
     permissions:
       contents: write
       pull-requests: write
@@ -40,7 +40,6 @@ jobs:
       release_tag_prefix: "releases/"
       generate_release_note: ${{ !github.event.repository.private }}
       workflow_runs_on: "ubuntu-26.04"
-      dotnet_sdk_version: "10.0.100"
       dry_run: ${{ inputs.dry_run == true }}
     secrets:
       token_repo:         ${{ secrets.GITHUB_TOKEN }}
