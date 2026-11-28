@@ -7,6 +7,7 @@ using System.Buffers;
 using System.Collections.Concurrent;
 using System.Linq;
 using System.Net;
+using System.IO;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text.Json;
@@ -302,8 +303,14 @@ partial class PseudoTapoDevice {
 
     session.DecryptionBuffer.Clear();
 
+    using var requestContentStream = new MemoryStream();
+
+    await request.InputStream.CopyToAsync(requestContentStream);
+
+    requestContentStream.Position = 0L;
+
     session.KlapEncryptionAlgorithm.Decrypt(
-      await request.InputStream.ReadToEndAsync().ConfigureAwait(false),
+      requestContentStream,
       sequenceNumber.Value,
       session.DecryptionBuffer
     );

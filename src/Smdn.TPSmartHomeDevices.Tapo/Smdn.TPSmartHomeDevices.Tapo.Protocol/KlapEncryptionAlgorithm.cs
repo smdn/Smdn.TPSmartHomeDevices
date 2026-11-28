@@ -247,6 +247,8 @@ public class KlapEncryptionAlgorithm {
     );
   }
 
+  /// <seealso cref="Decrypt(Stream, int, IBufferWriter{byte})"/>
+  [Obsolete("Use the version of the `Decrypt` method that takes a `Stream` as an argument and does not require unsafe code.")]
   public unsafe void Decrypt(
     ReadOnlySpan<byte> encryptedText,
     int sequenceNumber,
@@ -256,30 +258,48 @@ public class KlapEncryptionAlgorithm {
     if (destination is null)
       throw new ArgumentNullException(nameof(destination));
 
-    encryptedText = encryptedText.Slice(SHA256HashSizeInBytes); // skip SHA256 signature?
-
-    using var aes = CreateAes(sequenceNumber);
-
     // TODO: reduce unmanaged code
     fixed (byte* ptrEncryptedText = encryptedText) {
       using var encryptedTextStream = new UnmanagedMemoryStream(ptrEncryptedText, encryptedText.Length);
-      using var decryptingStream = new CryptoStream(
-        stream: encryptedTextStream,
-        transform: aes.CreateDecryptor(),
-        mode: CryptoStreamMode.Read,
-        leaveOpen: true
+
+      Decrypt(
+        encryptedTextStream: encryptedTextStream,
+        sequenceNumber: sequenceNumber,
+        destination: destination
       );
+    }
+  }
 
-      for (; ; ) {
-        var buffer = destination.GetSpan(sizeHint: 256); // TODO: best size hint
+  public void Decrypt(
+    Stream encryptedTextStream,
+    int sequenceNumber,
+    IBufferWriter<byte> destination
+  )
+  {
+    if (destination is null)
+      throw new ArgumentNullException(nameof(destination));
+    if (encryptedTextStream is null)
+      throw new ArgumentNullException(nameof(encryptedTextStream));
 
-        var length = decryptingStream.Read(buffer);
+    encryptedTextStream.Seek(SHA256HashSizeInBytes, SeekOrigin.Current); // skip SHA256 signature?
 
-        if (length == 0)
-          break;
+    using var aes = CreateAes(sequenceNumber);
+    using var decryptingStream = new CryptoStream(
+      stream: encryptedTextStream,
+      transform: aes.CreateDecryptor(),
+      mode: CryptoStreamMode.Read,
+      leaveOpen: true
+    );
 
-        destination.Advance(length);
-      }
+    for (; ; ) {
+      var buffer = destination.GetSpan(sizeHint: 256); // TODO: best size hint
+
+      var length = decryptingStream.Read(buffer);
+
+      if (length == 0)
+        break;
+
+      destination.Advance(length);
     }
   }
 }

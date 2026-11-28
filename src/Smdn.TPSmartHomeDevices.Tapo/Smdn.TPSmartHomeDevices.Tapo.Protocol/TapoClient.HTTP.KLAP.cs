@@ -114,19 +114,23 @@ partial class TapoClient {
     var (requestAbsoluteUri, response) = await PostAsync(
       requestUri: requestPathAndQuery,
       requestContent: requestContent,
-      processHttpResponseAsync: async httpResponse => responseTypeInfo is { } typeInfo
-        ? klapSession.Decrypt(
-            encryptedText: await httpResponse.Content.ReadAsByteArrayAsync().ConfigureAwait(false), // TODO: reduce allocation
-            sequenceNumber: sequenceNumber,
-            jsonTypeInfo: typeInfo,
-            logger: logger
-          )
-        : klapSession.Decrypt<TResponse>(
-            encryptedText: await httpResponse.Content.ReadAsByteArrayAsync().ConfigureAwait(false), // TODO: reduce allocation
-            sequenceNumber: sequenceNumber,
-            jsonSerializerOptions: jsonSerializerOptions,
-            logger: logger
-          ),
+      processHttpResponseAsync: async httpResponse => {
+        using var responseContentStream = await httpResponse.Content.ReadAsStreamAsync().ConfigureAwait(false);
+
+        return responseTypeInfo is { } typeInfo
+          ? klapSession.Decrypt(
+              encryptedTextStream: responseContentStream,
+              sequenceNumber: sequenceNumber,
+              jsonTypeInfo: typeInfo,
+              logger: logger
+            )
+          : klapSession.Decrypt<TResponse>(
+              encryptedTextStream: responseContentStream,
+              sequenceNumber: sequenceNumber,
+              jsonSerializerOptions: jsonSerializerOptions,
+              logger: logger
+            );
+      },
       logContentAsKlapProtocol: true,
       cancellationToken: cancellationToken
     ).ConfigureAwait(false);
