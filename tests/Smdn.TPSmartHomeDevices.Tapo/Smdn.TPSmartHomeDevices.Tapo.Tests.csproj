@@ -3,6 +3,11 @@ SPDX-FileCopyrightText: 2023 smdn <smdn@smdn.jp>
 SPDX-License-Identifier: MIT
 -->
 <Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- disable parallel test execution on GitHub Actions -->
+    <TestTfmsInParallel Condition="'$(GITHUB_ACTIONS)' == 'true'">false</TestTfmsInParallel>
+  </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="Smdn.Fundamental.Stream" Version="3.*" />
     <PackageReference Include="Smdn.Fundamental.PortNumber" Version="3.*" />

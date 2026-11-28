@@ -4,10 +4,8 @@ SPDX-License-Identifier: MIT
 -->
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <!-- disable parallel test execution on GitHub Actions macOS runners -->
-    <TestTfmsInParallel
-      Condition="'$(GITHUB_ACTIONS)' == 'true' and $([System.OperatingSystem]::IsMacOS())"
-    >false</TestTfmsInParallel>
+    <!-- disable parallel test execution on GitHub Actions -->
+    <TestTfmsInParallel Condition="'$(GITHUB_ACTIONS)' == 'true'">false</TestTfmsInParallel>
   </PropertyGroup>
 
   <ItemGroup>
