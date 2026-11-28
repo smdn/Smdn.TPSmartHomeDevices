@@ -160,13 +160,6 @@ public class L530 : TapoDevice, IMulticolorSmartLight {
     );
 
 #pragma warning disable CA1822
-  internal readonly record struct SetBrightnessParameter(
-    [property: JsonPropertyName("brightness")] int Brightness
-  ) {
-    [JsonPropertyName("device_on")]
-    public bool DeviceOn => true;
-  }
-
   internal readonly record struct SetColorTemperatureParameter(
     [property: JsonPropertyName("color_temp")] int Temperature,
     [property: JsonPropertyName("brightness")] int? Brightness
@@ -200,7 +193,7 @@ public class L530 : TapoDevice, IMulticolorSmartLight {
     CancellationToken cancellationToken = default
   )
     => SetDeviceInfoAsync(
-      deviceInfo: new SetBrightnessParameter(
+      deviceInfo: new TapoLightBulbPayloads.SetBrightnessParameter(
         Brightness:
 #if NULL_STATE_STATIC_ANALYSIS_ATTRIBUTES
           MulticolorLightUtils.ValidateBrightnessValue(brightness, nameof(brightness)).Value
@@ -208,7 +201,7 @@ public class L530 : TapoDevice, IMulticolorSmartLight {
           MulticolorLightUtils.ValidateBrightnessValue(brightness, nameof(brightness))!.Value
 #endif
       ),
-      deviceInfoJsonTypeInfo: L530JsonSerializerContext.Default.SetDeviceInfoRequestSetBrightnessParameter,
+      deviceInfoJsonTypeInfo: TapoDeviceJsonSerializerContext.Default.SetDeviceInfoRequestSetBrightnessParameter,
       cancellationToken: cancellationToken
     );
 
