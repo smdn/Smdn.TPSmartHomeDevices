@@ -10,12 +10,11 @@ namespace Smdn.TPSmartHomeDevices.Tapo;
 
 /// <inheritdoc cref="TapoCredentialProviderServiceCollectionExtensions"/>
 // cSpell:ignore Credentail
-// TODO: fix naming Credentail->Credential
-// [Obsolete($"Use {nameof(TapoCredentialProviderServiceCollectionExtensions)} instead.")]
+[Obsolete($"Use {nameof(TapoCredentialProviderServiceCollectionExtensions)} instead.")]
 public static class TapoCredentailProviderServiceCollectionExtensions {
   /// <inheritdoc cref="TapoCredentialProviderServiceCollectionExtensions.AddTapoCredential"/>
   public static IServiceCollection AddTapoCredential(
-    this IServiceCollection services,
+    IServiceCollection services,
     string email,
     string password
   )
@@ -27,7 +26,7 @@ public static class TapoCredentailProviderServiceCollectionExtensions {
 
   /// <inheritdoc cref="TapoCredentialProviderServiceCollectionExtensions.AddTapoBase64EncodedCredential"/>
   public static IServiceCollection AddTapoBase64EncodedCredential(
-    this IServiceCollection services,
+    IServiceCollection services,
     string base64UserNameSHA1Digest,
     string base64Password
   )
@@ -39,7 +38,7 @@ public static class TapoCredentailProviderServiceCollectionExtensions {
 
   /// <inheritdoc cref="TapoCredentialProviderServiceCollectionExtensions.AddTapoCredentialFromEnvironmentVariable"/>
   public static IServiceCollection AddTapoCredentialFromEnvironmentVariable(
-    this IServiceCollection services,
+    IServiceCollection services,
     string envVarUsername,
     string envVarPassword
   )
@@ -51,7 +50,7 @@ public static class TapoCredentailProviderServiceCollectionExtensions {
 
   /// <inheritdoc cref="TapoCredentialProviderServiceCollectionExtensions.AddTapoBase64EncodedKlapCredentialFromEnvironmentVariable"/>
   public static IServiceCollection AddTapoBase64EncodedKlapCredentialFromEnvironmentVariable(
-    this IServiceCollection services,
+    IServiceCollection services,
     string envVarBase64KlapLocalAuthHash
   )
     => TapoCredentialProviderServiceCollectionExtensions.AddTapoBase64EncodedKlapCredentialFromEnvironmentVariable(
@@ -61,7 +60,7 @@ public static class TapoCredentailProviderServiceCollectionExtensions {
 
   /// <inheritdoc cref="TapoCredentialProviderServiceCollectionExtensions.AddTapoCredentialProvider"/>
   public static IServiceCollection AddTapoCredentialProvider(
-    this IServiceCollection services,
+    IServiceCollection services,
     ITapoCredentialProvider credentialProvider
   )
     => TapoCredentialProviderServiceCollectionExtensions.AddTapoCredentialProvider(
