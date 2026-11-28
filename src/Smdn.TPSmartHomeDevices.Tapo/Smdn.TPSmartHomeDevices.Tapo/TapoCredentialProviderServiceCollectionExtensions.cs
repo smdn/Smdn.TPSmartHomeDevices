@@ -9,7 +9,7 @@ using Smdn.TPSmartHomeDevices.Tapo.Credentials;
 
 namespace Smdn.TPSmartHomeDevices.Tapo;
 
-internal static class TapoCredentialProviderServiceCollectionExtensions {
+public static class TapoCredentialProviderServiceCollectionExtensions {
   /// <summary>
   /// Adds <see cref="ITapoCredentialProvider"/> to <see cref="IServiceCollection"/>.
   /// This overload creates <see cref="ITapoCredentialProvider"/> that holds email address and password in plaintext.
