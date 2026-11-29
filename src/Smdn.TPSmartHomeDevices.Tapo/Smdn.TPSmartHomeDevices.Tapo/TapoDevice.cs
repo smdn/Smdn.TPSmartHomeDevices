@@ -647,8 +647,13 @@ public partial class TapoDevice : ITapoCredentialIdentity, ISmartDevice, IDispos
           : exceptionHandler.DetermineHandling(this, ex, attempt, client.Logger);
 #pragma warning restore SA1143
 
-        static void LogRequest(ILogger logger, TRequest req)
-          => logger.LogError("{Request}", JsonSerializer.Serialize(req));
+        static void LogRequest(ILogger logger, TRequest req, JsonTypeInfo<TRequest>? reqTypeInfo)
+          => logger.LogError(
+            "{Request}",
+            reqTypeInfo is null
+              ? JsonSerializer.Serialize(req)
+              : JsonSerializer.Serialize(req, reqTypeInfo)
+          );
 
         client.Logger?.LogTrace(
           "Exception handling for {TypeOfException}: {ExceptionHandling}",
@@ -657,7 +662,7 @@ public partial class TapoDevice : ITapoCredentialIdentity, ISmartDevice, IDispos
         );
 
         if (client.Logger is not null && !handling.ShouldRetry)
-          LogRequest(client.Logger, request);
+          LogRequest(client.Logger, request, requestTypeInfo);
 
         if (handling.ShouldInvalidateEndPoint) {
           if (deviceEndPoint is IDynamicDeviceEndPoint dynamicEndPoint) {
