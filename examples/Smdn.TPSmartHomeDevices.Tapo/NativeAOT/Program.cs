@@ -2,9 +2,33 @@
 // SPDX-License-Identifier: MIT
 using System.Net;
 
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+
 using Smdn.TPSmartHomeDevices.Tapo;
 
-using var bulb = new L530(IPAddress.Parse("192.0.2.1"), "user@mail.test", "password");
+var services = new ServiceCollection();
+
+// Adds logging services to the ServiceCollection.
+services
+  .AddLogging(
+    static builder => builder
+      .AddSimpleConsole(static options => {
+        options.IncludeScopes = true;
+        options.SingleLine = true;
+      })
+      .AddFilter(
+        category: typeof(Smdn.TPSmartHomeDevices.Tapo.Protocol.TapoClient).FullName,
+        level: LogLevel.Trace
+      )
+  );
+
+using var bulb = new L530(
+  IPAddress.Parse("192.0.2.1"),
+  "user@mail.test",
+  "password",
+  services.BuildServiceProvider()
+);
 
 // Methods called in typical use cases support native AOT compilation.
 // However, if you attempt to call a method that is not AOT-compatible,
