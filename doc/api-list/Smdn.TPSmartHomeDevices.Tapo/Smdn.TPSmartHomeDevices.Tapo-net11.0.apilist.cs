@@ -1,14 +1,14 @@
-// Smdn.TPSmartHomeDevices.Tapo.dll (Smdn.TPSmartHomeDevices.Tapo-2.2.0)
+// Smdn.TPSmartHomeDevices.Tapo.dll (Smdn.TPSmartHomeDevices.Tapo-2.2.1)
 //   Name: Smdn.TPSmartHomeDevices.Tapo
-//   AssemblyVersion: 2.2.0.0
-//   InformationalVersion: 2.2.0+af607cd935d9fe4037499e0c4610a4eee7f5ecf1
+//   AssemblyVersion: 2.2.1.0
+//   InformationalVersion: 2.2.1+1b757d28fd76f761fab97fefd239cce3827732fc
 //   TargetFramework: .NETCoreApp,Version=v11.0
 //   Configuration: Release
 //   Metadata: IsTrimmable=True
 //   Metadata: IsAotCompatible=True
 //   Metadata: RepositoryUrl=https://github.com/smdn/Smdn.TPSmartHomeDevices
-//   Metadata: RepositoryBranch=main
-//   Metadata: RepositoryCommit=af607cd935d9fe4037499e0c4610a4eee7f5ecf1
+//   Metadata: RepositoryBranch=tapo-v2.2.1
+//   Metadata: RepositoryCommit=1b757d28fd76f761fab97fefd239cce3827732fc
 //   Referenced assemblies:
 //     Microsoft.Extensions.DependencyInjection.Abstractions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60
 //     Microsoft.Extensions.Http, Version=10.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60
