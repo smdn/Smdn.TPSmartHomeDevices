@@ -1,14 +1,14 @@
-// Smdn.TPSmartHomeDevices.Tapo.dll (Smdn.TPSmartHomeDevices.Tapo-2.2.1)
+// Smdn.TPSmartHomeDevices.Tapo.dll (Smdn.TPSmartHomeDevices.Tapo-2.3.0)
 //   Name: Smdn.TPSmartHomeDevices.Tapo
-//   AssemblyVersion: 2.2.1.0
-//   InformationalVersion: 2.2.1+1b757d28fd76f761fab97fefd239cce3827732fc
+//   AssemblyVersion: 2.3.0.0
+//   InformationalVersion: 2.3.0+67889758ecf260d46718ae810b7f463cfea89ecb
 //   TargetFramework: .NETCoreApp,Version=v10.0
 //   Configuration: Release
 //   Metadata: IsTrimmable=True
 //   Metadata: IsAotCompatible=True
 //   Metadata: RepositoryUrl=https://github.com/smdn/Smdn.TPSmartHomeDevices
-//   Metadata: RepositoryBranch=tapo-v2.2.1
-//   Metadata: RepositoryCommit=1b757d28fd76f761fab97fefd239cce3827732fc
+//   Metadata: RepositoryBranch=main
+//   Metadata: RepositoryCommit=67889758ecf260d46718ae810b7f463cfea89ecb
 //   Referenced assemblies:
 //     Microsoft.Extensions.DependencyInjection.Abstractions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60
 //     Microsoft.Extensions.Http, Version=10.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60
@@ -31,6 +31,7 @@
 using System;
 using System.Buffers;
 using System.Collections.Generic;
+using System.IO;
 using System.Net;
 using System.Net.Http;
 using System.Net.NetworkInformation;
@@ -49,6 +50,24 @@ using Smdn.TPSmartHomeDevices.Tapo.Json;
 using Smdn.TPSmartHomeDevices.Tapo.Protocol;
 
 namespace Smdn.TPSmartHomeDevices.Tapo {
+  public class L510 :
+    TapoDevice,
+    ISmartLight
+  {
+    public static L510 Create<TAddress>(TAddress deviceAddress, IServiceProvider serviceProvider, ITapoCredentialProvider? credential = null) where TAddress : notnull {}
+
+    public L510(IDeviceEndPoint deviceEndPoint, ITapoCredentialProvider? credential = null, IServiceProvider? serviceProvider = null) {}
+    public L510(IPAddress ipAddress, IServiceProvider serviceProvider) {}
+    public L510(IPAddress ipAddress, string email, string password, IServiceProvider? serviceProvider = null) {}
+    public L510(PhysicalAddress macAddress, IServiceProvider serviceProvider) {}
+    public L510(PhysicalAddress macAddress, string email, string password, IServiceProvider serviceProvider) {}
+    public L510(string host, IServiceProvider serviceProvider) {}
+    public L510(string host, string email, string password, IServiceProvider? serviceProvider = null) {}
+
+    public ValueTask SetBrightnessAsync(int brightness, CancellationToken cancellationToken = default) {}
+    ValueTask ISmartLight.SetBrightnessAsync(int brightness, TimeSpan transitionPeriod, CancellationToken cancellationToken) {}
+  }
+
   public class L530 :
     TapoDevice,
     IMulticolorSmartLight
@@ -128,7 +147,16 @@ namespace Smdn.TPSmartHomeDevices.Tapo {
     public TapoAuthenticationException(string message, Uri endPoint, Exception? innerException = null) {}
   }
 
+  [Obsolete("Use TapoCredentialProviderServiceCollectionExtensions instead.")]
   public static class TapoCredentailProviderServiceCollectionExtensions {
+    public static IServiceCollection AddTapoBase64EncodedCredential(IServiceCollection services, string base64UserNameSHA1Digest, string base64Password) {}
+    public static IServiceCollection AddTapoBase64EncodedKlapCredentialFromEnvironmentVariable(IServiceCollection services, string envVarBase64KlapLocalAuthHash) {}
+    public static IServiceCollection AddTapoCredential(IServiceCollection services, string email, string password) {}
+    public static IServiceCollection AddTapoCredentialFromEnvironmentVariable(IServiceCollection services, string envVarUsername, string envVarPassword) {}
+    public static IServiceCollection AddTapoCredentialProvider(IServiceCollection services, ITapoCredentialProvider credentialProvider) {}
+  }
+
+  public static class TapoCredentialProviderServiceCollectionExtensions {
     public static IServiceCollection AddTapoBase64EncodedCredential(this IServiceCollection services, string base64UserNameSHA1Digest, string base64Password) {}
     public static IServiceCollection AddTapoBase64EncodedKlapCredentialFromEnvironmentVariable(this IServiceCollection services, string envVarBase64KlapLocalAuthHash) {}
     public static IServiceCollection AddTapoCredential(this IServiceCollection services, string email, string password) {}
@@ -486,7 +514,9 @@ namespace Smdn.TPSmartHomeDevices.Tapo.Protocol {
     public int SequenceNumber { get; }
     public ReadOnlySpan<byte> Signature { get; }
 
+    [Obsolete("Use the version of the `Decrypt` method that takes a `Stream` as an argument and does not require unsafe code.")]
     public void Decrypt(ReadOnlySpan<byte> encryptedText, int sequenceNumber, IBufferWriter<byte> destination) {}
+    public void Decrypt(Stream encryptedTextStream, int sequenceNumber, IBufferWriter<byte> destination) {}
     public int Encrypt(ReadOnlySpan<byte> rawText, IBufferWriter<byte> destination) {}
     public void Encrypt(ReadOnlySpan<byte> rawText, int sequenceNumber, IBufferWriter<byte> destination) {}
   }

@@ -9,7 +9,6 @@ namespace Smdn.TPSmartHomeDevices.Tapo;
 [JsonSourceGenerationOptions(
   DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
 )]
-[JsonSerializable(typeof(SetDeviceInfoRequest<L530.SetBrightnessParameter>))]
 [JsonSerializable(typeof(SetDeviceInfoRequest<L530.SetColorTemperatureParameter>))]
 [JsonSerializable(typeof(SetDeviceInfoRequest<L530.SetColorParameter>))]
 internal partial class L530JsonSerializerContext : JsonSerializerContext { }

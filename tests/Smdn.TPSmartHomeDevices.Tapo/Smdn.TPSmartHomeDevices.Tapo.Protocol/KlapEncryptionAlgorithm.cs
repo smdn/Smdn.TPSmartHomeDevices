@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 using System;
 using System.Buffers;
+using System.IO;
 using System.Text;
 
 using NUnit.Framework;
@@ -309,8 +310,41 @@ public class KlapEncryptionAlgorithmTests {
 
     var dest = new ArrayBufferWriter<byte>();
 
+#pragma warning disable CS0618
     klap.Decrypt(
       encryptedText: encryptedText,
+      sequenceNumber: sequenceNumber,
+      destination: dest
+    );
+#pragma warning restore CS0618
+
+    Assert.That(
+      dest.WrittenMemory,
+      SequenceIs.EqualTo(expectedDecryptedBytes),
+      message: nameof(dest.WrittenMemory)
+    );
+  }
+
+  [TestCaseSource(nameof(YieldTestCases_Decrypt))]
+  public void Decrypt_Stream(
+    byte[] localSeed,
+    byte[] remoteSeed,
+    byte[] userHash,
+    byte[] encryptedText,
+    int sequenceNumber,
+    byte[] expectedDecryptedBytes
+  )
+  {
+    var klap = new KlapEncryptionAlgorithm(
+      localSeed: localSeed,
+      remoteSeed: remoteSeed,
+      userHash: userHash
+    );
+
+    var dest = new ArrayBufferWriter<byte>();
+
+    klap.Decrypt(
+      encryptedTextStream: new MemoryStream(encryptedText, writable: false),
       sequenceNumber: sequenceNumber,
       destination: dest
     );

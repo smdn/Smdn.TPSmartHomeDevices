@@ -15,7 +15,7 @@ using Smdn.TPSmartHomeDevices.Tapo.Credentials;
 namespace Smdn.TPSmartHomeDevices.Tapo;
 
 [TestFixture]
-public class TapoCredentailProviderServiceCollectionExtensionsTests {
+public class TapoCredentialProviderServiceCollectionExtensionsTests {
   private const string EMail = "user@mail.test";
   private const string Password = "password";
 

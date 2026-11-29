@@ -16,4 +16,5 @@ namespace Smdn.TPSmartHomeDevices.Tapo;
 [JsonSerializable(typeof(PassThroughResponse<TapoPlugMonitoringData>))]
 [JsonSerializable(typeof(SetDeviceInfoRequest<TapoDevice.TurnOffParameter>))]
 [JsonSerializable(typeof(SetDeviceInfoRequest<TapoDevice.TurnOnParameter>))]
+[JsonSerializable(typeof(SetDeviceInfoRequest<TapoLightBulbPayloads.SetBrightnessParameter>))]
 internal partial class TapoDeviceJsonSerializerContext : JsonSerializerContext { }

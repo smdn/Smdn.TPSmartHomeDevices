@@ -7,6 +7,7 @@ using System.Buffers;
 #if SYSTEM_DIAGNOSTICS_CODEANALYSIS_REQUIRESUNREFERENCEDCODEATTRIBUTE || SYSTEM_DIAGNOSTICS_CODEANALYSIS_UNCONDITIONALSUPPRESSMESSAGEATTRIBUTE
 using System.Diagnostics.CodeAnalysis;
 #endif
+using System.IO;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
@@ -206,13 +207,13 @@ internal sealed class TapoKlapSession : TapoSession {
   [RequiresUnreferencedCode(FeatureRequirementMessages.RequiresUnreferencedCodeJsonSerializeInMethodOverload)]
 #endif
   internal TResponse? Decrypt<TResponse>(
-    ReadOnlySpan<byte> encryptedText,
+    Stream encryptedTextStream,
     int sequenceNumber,
     JsonSerializerOptions? jsonSerializerOptions,
     ILogger? logger
   ) where TResponse : ITapoPassThroughResponse
     => DecryptCore<TResponse>(
-      encryptedText: encryptedText,
+      encryptedTextStream: encryptedTextStream ?? throw new ArgumentNullException(nameof(encryptedTextStream)),
       sequenceNumber: sequenceNumber,
       jsonTypeInfo: null,
       jsonSerializerOptions: jsonSerializerOptions,
@@ -224,13 +225,13 @@ internal sealed class TapoKlapSession : TapoSession {
   [UnconditionalSuppressMessage(category: "Trimming", checkId: "IL2026", Justification = UnconditionalSuppressMessages.IL2026JustificationReflectionFreeCodePathUsingJsonTypeInfo)]
 #endif
   internal TResponse? Decrypt<TResponse>(
-    ReadOnlySpan<byte> encryptedText,
+    Stream encryptedTextStream,
     int sequenceNumber,
     JsonTypeInfo<TResponse> jsonTypeInfo,
     ILogger? logger
   ) where TResponse : ITapoPassThroughResponse
     => DecryptCore(
-      encryptedText: encryptedText,
+      encryptedTextStream: encryptedTextStream ?? throw new ArgumentNullException(nameof(encryptedTextStream)),
       sequenceNumber: sequenceNumber,
       jsonTypeInfo: jsonTypeInfo ?? throw new ArgumentNullException(nameof(jsonTypeInfo)),
       jsonSerializerOptions: null,
@@ -242,7 +243,7 @@ internal sealed class TapoKlapSession : TapoSession {
   [RequiresUnreferencedCode(FeatureRequirementMessages.RequiresUnreferencedCodeConditionalJsonSerializeInMethodOverload)]
 #endif
   private TResponse? DecryptCore<TResponse>(
-    ReadOnlySpan<byte> encryptedText,
+    Stream encryptedTextStream,
     int sequenceNumber,
     JsonTypeInfo<TResponse>? jsonTypeInfo,
     JsonSerializerOptions? jsonSerializerOptions,
@@ -254,7 +255,7 @@ internal sealed class TapoKlapSession : TapoSession {
     decryptionBuffer.Clear();
 
     klap.Decrypt(
-      encryptedText,
+      encryptedTextStream,
       sequenceNumber,
       decryptionBuffer
     );

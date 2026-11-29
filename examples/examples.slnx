@@ -60,6 +60,9 @@ SPDX-License-Identifier: MIT
   <Folder Name="/Smdn.TPSmartHomeDevices.Tapo/GettingStarted/">
     <Project Path="Smdn.TPSmartHomeDevices.Tapo/GettingStarted/Program.csproj" />
   </Folder>
+  <Folder Name="/Smdn.TPSmartHomeDevices.Tapo/L510WarmWhiteDimmableBulb/">
+    <Project Path="Smdn.TPSmartHomeDevices.Tapo/L510WarmWhiteDimmableBulb/Program.csproj" />
+  </Folder>
   <Folder Name="/Smdn.TPSmartHomeDevices.Tapo/L530MulticolorBulb/">
     <Project Path="Smdn.TPSmartHomeDevices.Tapo/L530MulticolorBulb/Program.csproj" />
   </Folder>

@@ -36,13 +36,19 @@ The following devices have been confirmed to work on the actual devices:
 
 |Model|Device type|Hardware version|Hardware specs|Firmware version|Usage example|
 |-|-|-|-|-|-|
-|Tapo L535<br/>(See [issue #60](../../issues/60))|Bulb|1.0|JP|1.4.1 Build 251016 Rel.204554|[example](./examples/Smdn.TPSmartHomeDevices.Tapo/L530MulticolorBulb/)|
-|Tapo L530|Bulb|1.0.0<br/>1.20|JP<br/>JP|1.3.0 Build 20230831 Rel. 75926<br/>1.1.0 Build 230823 Rel.162531|[example](./examples/Smdn.TPSmartHomeDevices.Tapo/L530MulticolorBulb/)|
-|Tapo L900|Light strip|1.0|-|1.1.0 Build 230905 Rel.184939|[example](./examples/Smdn.TPSmartHomeDevices.Tapo/L900MulticolorLightStrip/)|
+|Tapo L535|Bulb|1.0|JP|1.4.5 Build 260923 Rel.174333<br/>1.4.1 Build 251016 Rel.204554|[example](./examples/Smdn.TPSmartHomeDevices.Tapo/L530MulticolorBulb/)|
+|Tapo L530|Bulb|1.0.0<br/>1.20|JP<br/>JP|1.3.1 Build 20240630 Rel. 64117<br/>1.3.0 Build 20230831 Rel. 75926<br/>1.1.0 Build 230823 Rel.162531|[example](./examples/Smdn.TPSmartHomeDevices.Tapo/L530MulticolorBulb/)|
+|Tapo L510|Bulb|2.0|JP|1.4.1 Build 261020 Rel.165654|[example](./examples/Smdn.TPSmartHomeDevices.Tapo/L510WarmWhiteDimmableBulb/)|
+|Tapo L900|Light strip|1.0|-|1.4.3 Build 260402 Rel.010106<br/>1.1.0 Build 230905 Rel.184939|[example](./examples/Smdn.TPSmartHomeDevices.Tapo/L900MulticolorLightStrip/)|
 |Tapo P105|Plug|1.0.0|JP|1.4.1 Build 20231103 Rel. 36519|[example](./examples/Smdn.TPSmartHomeDevices.Tapo/P105Plug/)|
 |Tapo P110M|Plug|1.0|JP|1.1.0 Build 231009 Rel.155719|[example](./examples/Smdn.TPSmartHomeDevices.Tapo/P110MPlug/)|
 |Kasa KL130|Bulb|1.0|JP|1.8.11 Build 191113 Rel.105336|[example](./examples/Smdn.TPSmartHomeDevices.Kasa/KL130MulticolorBulb/)|
 |Kasa HS105|Plug|1.0|JP|1.5.8 Build 191125 Rel.135255|[example](./examples/Smdn.TPSmartHomeDevices.Kasa/HS105Plug/)|
+
+> [!IMPORTANT]
+> If an exception occurs due to an HTTP 403 response when attempting to control a Tapo device, enable **Third-Party Integration** in the Tapo app. For more details, see [issue #60](../../issues/60).
+
+
 
 #### Supported functions
 The library supports performing the following device functions:
