@@ -32,7 +32,7 @@ SPDX-License-Identifier: MIT
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="System.Net.Http.Json" Version="10.0.0" />
+    <PackageReference Include="System.Net.Http.Json" Version="11.0.0" />
     <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.0" />
     <!--
       Used as shim for:
@@ -51,7 +51,7 @@ SPDX-License-Identifier: MIT
     Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net10.0'))"
     Label="Update to AOT-ready package version"
   >
-    <PackageReference Update="System.Net.Http.Json" Version="10.0.0" />
+    <PackageReference Update="System.Net.Http.Json" Version="11.0.0" />
     <PackageReference Update="Microsoft.Extensions.Http" Version="10.0.0" />
     <PackageReference Update="Smdn.Fundamental.PrintableEncoding.Hexadecimal" Version="3.1.1" />
     <ProjectOrPackageReference ReferencePackageVersion="[1.4.0,2.0.0)" Update="..\Smdn.TPSmartHomeDevices.Primitives\Smdn.TPSmartHomeDevices.Primitives.csproj" />
