@@ -31,7 +31,7 @@ This library does not provide any specific implementations to operate Kasa and T
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="System.Text.Json" Version="6.0.10" />
+    <PackageReference Include="System.Text.Json" Version="11.0.0" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="6.0.0" />
     <!-- Used as shim for Convert.FromHexString(source, destination, out charsConsumed, out bytesWritten); NET9_0_OR_GREATER -->
     <PackageReference
