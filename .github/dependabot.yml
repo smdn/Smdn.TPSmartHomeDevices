@@ -75,3 +75,8 @@ updates:
         update-types:
           - "version-update:semver-minor"
           - "version-update:semver-patch"
+
+      # The following packages should be updated manually, so ignore them.
+      - dependency-name: "System.Net.Http.Json"
+      - dependency-name: "System.Text.Json"
+        # No update-types; i.e., ignore any updates
